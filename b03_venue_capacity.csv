@@ -1,0 +1,11 @@
+venue,city,capacity,note,source_url,checked_in_soma_chrome
+Optus Stadium,Perth,60000,"""60,000 seating capacity"" (Optus Stadium fact sheet). 2025 NZ test drew 60,113, slightly above.",https://cms.optusstadium.com.au/the-stadium/fact-sheets/a-multi-purpose-venue,yes
+Suncorp Stadium,Brisbane,52500,"52,500 plus seat capacity (Stadiums Queensland)",https://stadiums.qld.gov.au/venues/suncorp-stadium,yes
+SCG,Sydney,46817,capacity listed by AFL (AFL configuration),https://www.afl.com.au/venues/9,yes
+Allianz Stadium,Sydney,42500,"42,500 undercover seats (redeveloped stadium, opened 2022)",https://www.infrastructure.nsw.gov.au/projects-nsw/completed/sydney-football-stadium-redevelopment/about/,yes
+Marvel Stadium,Melbourne,53343,capacity listed by AFL (owner; AFL configuration),https://www.afl.com.au/venues/3,yes
+CommBank Stadium,Sydney,30000,"undercover seating for 30,000",https://www.infrastructure.nsw.gov.au/projects-nsw/western-sydney-stadium/,yes
+MCG,Melbourne,100024,"95,000 seats + about 5,000 standing",https://www.mcg.org.au/plan-a-visit/seating-and-ticket-information/ticket-information,yes
+AAMI Park,Melbourne,30000,"Capacity Range: 25,000 - 30,000 (maximum used)",https://aamipark.com.au/our-space/aami-park/,yes
+Accor Stadium,Sydney,83500,capacity after 2003 reconfiguration,https://www.venuesnsw.com/accor_stadium,yes
+HBF Park,Perth,35000,"capacity of 35,000 fans (VenuesWest)",https://www.venueswest.wa.gov.au/venues/hbf-park,yes
