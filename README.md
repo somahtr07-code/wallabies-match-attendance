@@ -44,9 +44,9 @@ Two regression models were fitted. The first is ordinary least squares (OLS) wit
 
 **Finding 4. Night kickoffs and Melbourne show no clear link.** Neither characteristic was significant in either model. This does not prove that they have no effect, as Section 5 explains.
 
-![Fill rate for each match, coloured by host city](figures/fig1_fill_rate_by_match.png)
+![Fill rate for each match, coloured by host city](data/fig1_fill_rate_by_match.png)
 
-![Fill rate against residents born in the opponent's country](figures/fig3_community_vs_fill_rate.png)
+![Fill rate against residents born in the opponent's country](data/fig3_community_vs_fill_rate.png)
 
 <details>
 <summary><b>Detailed results (tables and model checks)</b></summary>
@@ -78,7 +78,7 @@ OLS R-squared = 0.509 (adjusted 0.364), overall F-test p = 0.023. Logit coeffici
 | VIF | 1.09 to 1.90 | No multicollinearity |
 | Fitted values | Two above 1.0 | A straight line ignores the capacity limit, so a fractional logit model is also used |
 
-![Residuals against fitted values](figures/fig2_residuals.png)
+![Residuals against fitted values](data/fig2_residuals.png)
 
 **Table 4. Expectations compared with results**
 
@@ -128,9 +128,8 @@ OLS R-squared = 0.509 (adjusted 0.364), overall F-test p = 0.023. Logit coeffici
 
 | Folder | Contents |
 |---|---|
-| `data/` | Match list, Census counts, venue capacity, ranking points, and the original ABS TableBuilder export |
+| `data/` | Match list, Census counts, venue capacity, ranking points, and the original ABS TableBuilder export. Charts used in this README |
 | `notebook/` | Kaggle notebook with every step, result and model check |
-| `figures/` | Charts used in this README |
 
 ## 9. Use of AI
 
