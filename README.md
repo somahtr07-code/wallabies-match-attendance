@@ -30,7 +30,7 @@ Two regression models were fitted. The first is ordinary least squares (OLS) wit
 
 **Finding 3. A large local community does not mean a full stadium.** Opponents with more residents born in their country did not produce fuller stadiums. The link was slightly negative, and it was significant in only one of the two models, so it is not treated as a reliable finding.
 
-**Finding 4. Night kickoffs and Melbourne show no clear link.** Neither characteristic was significant in either model. This does not prove that they have no effect, as Section 2 explains.
+**Finding 4. Night kickoffs and Melbourne show no clear link.** Neither characteristic was significant in either model. This does not prove that they have no effect, as Section 2.2 explains.
 
 **Figure 1. Fill rate for each match, coloured by host city**
 
@@ -59,7 +59,7 @@ Figure 3 shows how the predicted fill rate changes with opponent ranking points 
 |---|---|---|---|---|---|
 | 0.885 | 0.903 | 0.551 | 1.002 | -1.43 | 7 |
 
-Table 1 describes the outcome before any modelling. The average match filled 88.5% of the seats and the median match filled 90.3%. The negative skewness means that most matches cluster near a full stadium while a few low matches pull the average down. Seven matches reached at least 98% of capacity, which is the ceiling effect discussed in Section 2.
+Table 1 describes the outcome before any modelling. The average match filled 88.5% of the seats and the median match filled 90.3%. The negative skewness means that most matches cluster near a full stadium while a few low matches pull the average down. Seven matches reached at least 98% of capacity, which is the ceiling effect discussed in Section 2.2.
 
 **Table 2. Regression results**
 
@@ -104,7 +104,17 @@ Table 4 returns to the five expectations in Section 1.1. Two are supported, one 
 
 </details>
 
-## 2. Limitations
+## 2. Conclusion
+
+### 2.1 Discussion
+
+**Why stronger opponents and the Lions fill more seats.** The Lions squad is formed only once every four years and tours Australia once every 12 years ([British & Irish Lions](https://www.lionsrugby.com/en/history)). Each Lions match is a rare event, and many fans may treat it as a once-in-a-decade chance. Strong opponents offer something similar on a smaller scale. They bring world-class players whom most fans only see on television, and the chance to watch them in person gives people a reason to buy a ticket. This fits the wider evidence. Borland and Macdonald (2003, p. 489) review studies showing that matches between higher-ranked teams draw larger crowds. The S-curve adds one more point. Gains from opponent strength appear to shrink near the top, partly because those matches are already close to full.
+
+**Why community size did not fill more seats.** Demand theory expects a larger potential audience to raise attendance (Borland and Macdonald, 2003, p. 481), and Project A was built on that idea. This project did not find the pattern. England's community in Perth was the largest of any non-Lions opponent in the data (168,274 residents), yet that match in 2022 filled 0.794 of the stadium. France in Brisbane in 2026 filled 0.993 with only 3,474 residents born in France. None of the studies in the Borland and Macdonald review examine migrant communities, so there is little existing evidence to compare against, and the reasons can only be suggested here. One possibility is that community fans follow the match on television or at pubs rather than at the stadium. Borland and Macdonald (2003, p. 487) report that most studies find live broadcasts reduce match attendance, especially for week-night matches. Another possibility is that the 2022 matches came soon after Australia reopened its borders, when crowd behaviour may not yet have returned to normal. The data cannot separate this from other changes, and New Zealand in Melbourne in 2022 nearly filled the stadium, so it is at most a partial explanation. Neither idea is tested here. What the result does show is that knowing where a community lives is not enough to predict who will buy a ticket.
+
+<!-- SOMA: What this means for Rugby Australia and venues. To be written later. -->
+
+### 2.2 Limitations
 
 **The data stop at the stadium wall.** Seven of the 23 matches reached at least 98% of capacity. For those matches the recorded attendance shows how many seats the venue had, not how many people wanted to come. This matters most for the strongest results. Several matches against the Lions and top-ranked opponents sat near capacity, such as the Lions in Brisbane (0.996) and South Africa in Brisbane (0.991), so the true pull of these opponents is probably larger than the models can show. It also means the S-curve flattening near 1 is partly a feature of the stadium limit itself. Ticket sales data or waiting-list figures would be needed to see demand above capacity.
 
@@ -114,17 +124,7 @@ Table 4 returns to the five expectations in Section 1.1. Two are supported, one 
 
 **Important drivers of attendance are missing.** Borland and Macdonald (2003, p. 489) find strong evidence that ticket prices reduce attendance, and team form and promotion are likely to matter as well. None of these are in the data, so part of what the models attribute to opponent strength may come from pricing or promotion around big matches. Attendance figures come from Austadiums and have not yet been checked against Rugby Australia's official reports. Women's matches are not considered.
 
-## 3. Conclusion
-
-### 3.1 Discussion
-
-**Why stronger opponents and the Lions fill more seats.** The Lions squad is formed only once every four years and tours Australia once every 12 years ([British & Irish Lions](https://www.lionsrugby.com/en/history)). Each Lions match is a rare event, and many fans may treat it as a once-in-a-decade chance. Strong opponents offer something similar on a smaller scale. They bring world-class players whom most fans only see on television, and the chance to watch them in person gives people a reason to buy a ticket. This fits the wider evidence. Borland and Macdonald (2003, p. 489) review studies showing that matches between higher-ranked teams draw larger crowds. The S-curve adds one more point. Gains from opponent strength appear to shrink near the top, partly because those matches are already close to full.
-
-**Why community size did not fill more seats.** Demand theory expects a larger potential audience to raise attendance (Borland and Macdonald, 2003, p. 481), and Project A was built on that idea. This project did not find the pattern. England's community in Perth was the largest of any non-Lions opponent in the data (168,274 residents), yet that match in 2022 filled 0.794 of the stadium. France in Brisbane in 2026 filled 0.993 with only 3,474 residents born in France. None of the studies in the Borland and Macdonald review examine migrant communities, so there is little existing evidence to compare against, and the reasons can only be suggested here. One possibility is that community fans follow the match on television or at pubs rather than at the stadium. Borland and Macdonald (2003, p. 487) report that most studies find live broadcasts reduce match attendance, especially for week-night matches. Another possibility is that the 2022 matches came soon after Australia reopened its borders, when crowd behaviour may not yet have returned to normal. The data cannot separate this from other changes, and New Zealand in Melbourne in 2022 nearly filled the stadium, so it is at most a partial explanation. Neither idea is tested here. What the result does show is that knowing where a community lives is not enough to predict who will buy a ticket.
-
-<!-- SOMA: What this means for Rugby Australia and venues. To be written later. -->
-
-### 3.2 What Project B adds to Project A
+### 2.3 What Project B adds to Project A
 
 Project A mapped where residents born in the Rugby World Cup 2027 countries live across Greater Melbourne and treated those communities as potential ticket demand. It never tested that assumption against real crowds. Project B tests it with actual attendance at 23 matches across four cities and with two regression models.
 
@@ -132,7 +132,7 @@ The test produced two new findings. Opponent strength and Lions matches are clea
 
 Several questions remain open. Where community fans watch matches if they do not come to the stadium is still unknown, and second-generation supporters are still missing from the community measure. Demand above stadium capacity cannot be observed, and the effects of host city, kickoff time and match day cannot be judged with so few matches. These gaps set the agenda for the next steps.
 
-### 3.3 Next steps
+### 2.4 Next steps
 
 Project C follows directly from the community result. Stadium data cannot show where community fans watch, so Project C looks at local pubs and sports bars instead. Extending the analysis to Super Rugby would add many more matches and give the models more power, and the Census ancestry question may capture second-generation supporters (to be checked on the ABS website). Checking attendance against Rugby Australia's official figures is also planned.
 
@@ -193,4 +193,5 @@ Long, J. S. and Ervin, L. H. (2000). Using heteroscedasticity consistent standar
 Papke, L. E. and Wooldridge, J. M. (1996). Econometric methods for fractional response variables with an application to 401(k) plan participation rates. *Journal of Applied Econometrics*, 11(6), 619-632. https://econpapers.repec.org/RePEc:jae:japmet:v:11:y:1996:i:6:p:619-32
 
 Okabe, M. and Ito, K. Color Universal Design (CUD). How to make figures and presentations that are friendly to colorblind people. https://jfly.uni-koeln.de/color
+
 
