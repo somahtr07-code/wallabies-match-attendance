@@ -4,7 +4,7 @@
 
 This project continues [Project A](https://github.com/somahtr07-code/victoria-rugby-fans), which mapped where residents born in the Rugby World Cup 2027 countries live across Greater Melbourne. Project A showed where these communities are, but it could not show whether they actually buy tickets and come to matches. Project B picks up that missing step by asking which match characteristics are associated with a higher share of stadium seats filled at Wallabies men's home test matches between 2022 and 2026. The underlying question is what helps a person get over the hurdle of buying a ticket, and what could help rugby draw bigger crowds. The study describes associations and does not claim that any characteristic causes higher attendance.
 
-The analysis runs in four stages. Attendance and capacity for all 23 men's home tests in Sydney, Melbourne, Brisbane and Perth were collected first, and the share of seats filled was calculated for each match. Each match was then linked to the opponent's World Rugby ranking points and to the number of residents born in the opponent's country in the host city, taken from the 2021 Census. Ranking points are the official score World Rugby gives each national team, usually between 0 and 100, and they rise or fall after every test depending on the result and the strength of the opponent, so a higher number means a stronger team. An ordinary least squares regression was fitted and its assumptions checked, and a fractional logit model was fitted next to respect the fact that a stadium cannot be more than full. Only results that held in both models were treated as reliable.
+The analysis runs in four stages. Attendance and capacity for all 23 men's home tests in Sydney, Melbourne, Brisbane and Perth were collected first, and the share of seats filled was calculated for each match. Each match was then linked to the opponent's World Rugby ranking points and to the number of residents born in the opponent's country in the host city, taken from the 2021 Census. Ranking points are the official score World Rugby gives each national team, usually between 0 and 100, and they rise or fall after every test depending on the result and the strength of the opponent, so a higher number means a stronger team. Two statistical models then measured how each characteristic relates to the fill rate while the other characteristics are held fixed. The first, ordinary least squares regression, draws the straight-line relationship that best fits the matches, and its assumptions were checked. The second, a fractional logit model, bends that line into an S-shaped curve so that it can never predict more than a full stadium. 
 
 Stronger opponents and matches against the British & Irish Lions were clearly linked to fuller stadiums. The size of the opponent's local community was not, which challenges the main assumption behind Project A. Night kickoffs and Melbourne venues showed no clear link, although too few matches fell into those groups to rule out an effect. Seven matches were close to sold out, so the true demand for the biggest matches is likely larger than the data can show. The next step, Project C, looks at where community fans watch matches if they do not come to the stadium.
 
@@ -12,13 +12,13 @@ Stronger opponents and matches against the British & Irish Lions were clearly li
 
 ### 1.1 What I expected
 
-Five expectations were set before the analysis. A larger number of residents born in the opponent's country was expected to fill more seats, on the idea that local communities come out to support their home nation. Matches against the British & Irish Lions were expected to draw larger crowds because Lions tours are rare. Night matches were expected to attract higher demand, and stronger opponents were expected to sell more tickets. Sydney and Brisbane were also expected to sell better than Melbourne and Perth.
+Five expectations were set before the analysis. A larger number of residents born in the opponent's country was expected to fill more seats, on the idea that local communities come out to support their home nation. Matches against the British & Irish Lions were expected to draw larger crowds because Lions tours are rare. Night matches were expected to attract higher demand, and stronger opponents were expected to sell more tickets. Sydney and Brisbane were also expected to sell better than Melbourne and Perth, based on the author's impression that rugby union has a stronger following in New South Wales and Queensland, where AFL is less dominant.
 
 ### 1.2 Data and method
 
 The outcome is the **fill rate**, which is attendance divided by stadium capacity. The study covers all 23 men's home tests played in Sydney, Melbourne, Brisbane and Perth from 2022 to 2026. Attendance, dates, venues and kickoff times come from Austadiums, and stadium capacities come from the official pages of each venue or state venue authority. Opponent strength is measured with World Rugby men's ranking points from the week before each match. In the models these points are centred, which means each opponent is measured as its difference from the average non-Lions opponent. The Lions have no ranking, so they are placed at that average and identified by their own indicator instead. The number of residents born in the opponent's country comes from the ABS 2021 Census, and the Lions, night kickoff and Melbourne indicators are coded from the match list.
 
-Two regression models were fitted. The first is ordinary least squares (OLS) with HC3 standard errors, which are designed for small samples. The second is a fractional logit model, which respects the fact that a fill rate cannot go above 1. A finding is treated as reliable only when both models agree.
+A regression estimates how much the fill rate changes with one characteristic when the other four are held fixed. Two regression models were fitted. The first is ordinary least squares (OLS), which fits the straight line that keeps the gaps between predicted and actual fill rates as small as possible. Its uncertainty is measured with HC3 standard errors, an adjustment that makes the results more cautious in small samples and when some matches are harder to predict than others. The second is a fractional logit model, which is designed for outcomes that are shares between 0 and 1. It uses an S-shaped curve, so its predictions flatten as they approach a full stadium and never go above 1. Each model gives a p-value for every characteristic, and a p-value below 0.05 is read as a clear link. A finding is treated as reliable only when both models agree.
 
 ### 1.3 Results
 
@@ -48,18 +48,31 @@ Figure 2 places each match by the size of the opponent's community in the host c
 
 Figure 3 shows how the predicted fill rate changes with opponent ranking points while every other characteristic is held fixed. The blue S-curve is the fractional logit model and the orange dashed line is OLS. The grey band marks the range of real opponents, and the parts outside it are extrapolations shown only to make the shape visible. Inside the band the two lines stay close, so both models reach the same conclusion about opponent strength. Outside the band the OLS line passes 1, reaching 1.1, while the S-curve flattens below a full stadium at 0.989. The curve also suggests that each extra ranking point adds less to the fill rate as the opponent gets stronger.
 
+**Table 1. What near-sellout matches have in common**
+
+| | Below 98% of capacity | 98% or more |
+|---|---|---|
+| Matches | 16 | 7 |
+| Median ranking points (non-Lions opponents) | 84.82 | 87.9 |
+| Median residents born in the opponent's country | 58,810.5 | 26,611 |
+| Lions matches | 2 | 1 |
+| Night matches | 13 | 5 |
+| Melbourne matches | 3 | 1 |
+
+Table 1 describes what a near-sellout match looks like without fitting another model. Near-sellout matches tended to involve slightly stronger opponents, but the gap is small and Argentina came close to a full stadium (0.986) with 82.84 ranking points, so no clear ranking threshold guarantees a sellout. The near-sellout group had smaller local communities, not larger ones, and France and Argentina came close to full with only 3,474 and 6,652 residents. Night, Melbourne and Lions matches appear in both groups in similar proportions. With only 23 matches, a precise threshold for a full stadium cannot be estimated, so this comparison is the most practical picture the data can give.
+
 <details>
 <summary><b>Detailed results (tables and model checks)</b></summary>
 
-**Table 1. Summary of the fill rate (23 matches)**
+**Table 2. Summary of the fill rate (23 matches)**
 
 | Mean | Median | Minimum | Maximum | Skewness | Matches at 98%+ of capacity |
 |---|---|---|---|---|---|
 | 0.885 | 0.903 | 0.551 | 1.002 | -1.43 | 7 |
 
-Table 1 describes the outcome before any modelling. The average match filled 88.5% of the seats and the median match filled 90.3%. The negative skewness means that most matches cluster near a full stadium while a few low matches pull the average down. Seven matches reached at least 98% of capacity, which is the ceiling effect discussed in Section 2.2.
+Table 2 describes the outcome before any modelling. The average match filled 88.5% of the seats and the median match filled 90.3%. The negative skewness means that most matches cluster near a full stadium while a few low matches pull the average down. Seven matches reached at least 98% of capacity, which is the ceiling effect discussed in Section 2.2.
 
-**Table 2. Regression results**
+**Table 3. Regression results**
 
 | Characteristic | OLS coefficient | OLS p (HC3) | Logit coefficient | Logit p (robust) |
 |---|---|---|---|---|
@@ -69,9 +82,9 @@ Table 1 describes the outcome before any modelling. The average match filled 88.
 | Night kickoff | 0.0430 | 0.496 | 0.4054 | 0.340 |
 | Melbourne venue | -0.0227 | 0.731 | -0.2956 | 0.521 |
 
-Table 2 is the core result. Each row is one match characteristic, and each pair of columns shows its coefficient and p-value in one of the two models. A p-value below 0.05 is read as a clear link. Opponent ranking points and the Lions indicator are below 0.05 in both models, which gives Findings 1 and 2. The community measure is below 0.05 only in the logit model, and its sign is negative, so it is not treated as reliable. Night kickoff and Melbourne are well above 0.05 in both models. In OLS, a coefficient of 0.0151 means that each extra ranking point is associated with about 1.5 percentage points more seats filled. OLS R-squared = 0.509 (adjusted 0.364), overall F-test p = 0.023. Logit coefficients are on the log-odds scale, so only their direction and p-values are compared with OLS.
+Table 3 is the core result. Each row is one match characteristic, and each pair of columns shows its coefficient and p-value in one of the two models. A p-value below 0.05 is read as a clear link. Opponent ranking points and the Lions indicator are below 0.05 in both models, which gives Findings 1 and 2. The community measure is below 0.05 only in the logit model, and its sign is negative, so it is not treated as reliable. Night kickoff and Melbourne are well above 0.05 in both models. In OLS, a coefficient of 0.0151 means that each extra ranking point is associated with about 1.5 percentage points more seats filled. OLS R-squared = 0.509 (adjusted 0.364), overall F-test p = 0.023. Logit coefficients are on the log-odds scale, so only their direction and p-values are compared with OLS.
 
-**Table 3. Model checks (OLS)**
+**Table 4. Model checks (OLS)**
 
 | Check | Result | Meaning |
 |---|---|---|
@@ -80,15 +93,15 @@ Table 2 is the core result. Each row is one match characteristic, and each pair 
 | VIF | 1.09 to 1.90 | No multicollinearity |
 | Fitted values | Two above 1.0 | A straight line ignores the capacity limit, so a fractional logit model is also used |
 
-Table 3 checks whether the OLS model can be trusted. The first three checks pass, which means the errors have a similar spread across matches, neighbouring matches are not strongly linked, and the five characteristics do not overlap so much that their effects cannot be separated. The fourth check fails, because OLS predicts more than a full stadium for two matches. That failure is the reason the fractional logit model was added.
+Table 4 checks whether the OLS model can be trusted. The first three checks pass, which means the errors have a similar spread across matches, neighbouring matches are not strongly linked, and the five characteristics do not overlap so much that their effects cannot be separated. The fourth check fails, because OLS predicts more than a full stadium for two matches. That failure is the reason the fractional logit model was added.
 
 **Figure 4. Residuals against fitted values (OLS)**
 
 ![Residuals against fitted values](data/fig2_residuals.png)
 
-Figure 4 plots the error of each OLS prediction against the prediction itself. The points scatter around zero without a funnel or curve, which supports the Breusch-Pagan result in Table 3. The two predictions above 1.0 on the horizontal axis are the ones that break the capacity limit.
+Figure 4 plots the error of each OLS prediction against the prediction itself. The points scatter around zero without a funnel or curve, which supports the Breusch-Pagan result in Table 4. The two predictions above 1.0 on the horizontal axis are the ones that break the capacity limit.
 
-**Table 4. Expectations compared with results**
+**Table 5. Expectations compared with results**
 
 | Expectation | Supported? |
 |---|---|
@@ -98,7 +111,7 @@ Figure 4 plots the error of each OLS prediction against the prediction itself. T
 | Stronger opponents sell more tickets | Yes |
 | Sydney and Brisbane sell better than Melbourne and Perth | No clear link (only Melbourne was tested) |
 
-Table 4 returns to the five expectations in Section 1.1. Two are supported, one is not supported, and two remain unclear because the data have too few matches in the relevant groups.
+Table 5 returns to the five expectations in Section 1.1. Two are supported, one is not supported, and two remain unclear because the data have too few matches in the relevant groups.
 
 </details>
 
@@ -191,5 +204,6 @@ Long, J. S. and Ervin, L. H. (2000). Using heteroscedasticity consistent standar
 Papke, L. E. and Wooldridge, J. M. (1996). Econometric methods for fractional response variables with an application to 401(k) plan participation rates. *Journal of Applied Econometrics*, 11(6), 619-632. https://econpapers.repec.org/RePEc:jae:japmet:v:11:y:1996:i:6:p:619-32
 
 Okabe, M. and Ito, K. Color Universal Design (CUD). How to make figures and presentations that are friendly to colorblind people. https://jfly.uni-koeln.de/color
+
 
 
