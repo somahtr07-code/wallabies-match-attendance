@@ -34,7 +34,7 @@ Prediction accuracy is measured with the **mean absolute error (MAE)**, the aver
 
 **Finding 4. Night kickoffs and Melbourne show no clear link.** Neither characteristic was significant in either model. This does not prove that they have no effect, as Section 2.2 explains.
 
-**Finding 5. The fractional logit model predicts better than guessing, while OLS barely does.** Guessing every match with the average of the other matches missed by 0.093, or about 9 percentage points. The fractional logit model reduced the miss to 0.072, about 7 points, while OLS reduced it only to 0.087. The largest misses were Italy in Perth in 2026, which both models expected to fill more than 80% of seats but which filled 55%, and Argentina in Sydney in 2025 and New Zealand in Melbourne in 2022, which sold far better than predicted.
+**Finding 5. The fractional logit model can roughly predict how full a stadium will be, while OLS is little better than a guess.** Without any model, the simplest guess for a new match is the usual fill rate of past matches. The logit model's predictions were clearly closer to the real result than this guess, missing by about 7 percentage points on average against about 9 for the guess, while OLS was barely better than the guess. A few matches were still missed badly, such as Italy in Perth in 2026, which sold far fewer seats than both models expected. These misses show that something outside the data also drives crowds. The exact figures are in Table 5.
 
 **Figure 1. Fill rate for each match, coloured by host city**
 
