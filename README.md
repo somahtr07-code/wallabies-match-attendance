@@ -12,7 +12,7 @@ Stronger opponents and matches against the British & Irish Lions were clearly li
 
 ### 1.1 What I expected
 
-Five expectations were set before the analysis. A larger number of residents born in the opponent's country was expected to fill more seats, on the idea that local communities come out to support their home nation. Matches against the British & Irish Lions were expected to draw larger crowds because Lions tours are rare. Night matches were expected to attract higher demand, and stronger opponents were expected to sell more tickets. Sydney and Brisbane were also expected to sell better than Melbourne and Perth, based on the author's impression that rugby union has a stronger following in New South Wales and Queensland, where AFL is less dominant.
+Five expectations were set before the analysis. A larger number of residents born in the opponent's country was expected to fill more seats, on the idea that local communities come out to support their home nation. Matches against the British & Irish Lions were expected to draw larger crowds because Lions tours are rare. The Lions are an all-star team that picks the best players from England, Ireland, Scotland and Wales. The team tours only once every four years and has rotated its tours between Australia, New Zealand and South Africa since 1989, so Australia hosts the Lions only once every 12 years (Farrell, 2025).Night matches were expected to attract higher demand, and stronger opponents were expected to sell more tickets. Sydney and Brisbane were also expected to sell better than Melbourne and Perth, based on the author's impression that rugby union has a stronger following in New South Wales and Queensland, where AFL is less dominant.
 
 ### 1.2 Data and method
 
@@ -160,6 +160,8 @@ Several questions remain open. Where community fans watch matches if they do not
 ### 2.4 Next steps
 
 Project C follows directly from the community result. Stadium data cannot show where community fans watch, so Project C looks at local pubs and sports bars instead. Extending the analysis to Super Rugby would add many more matches, give the models more power and allow a stronger test of prediction accuracy. The Census ancestry question may capture second-generation supporters (to be checked on the ABS website). Checking attendance against Rugby Australia's official figures is also planned.
+
+
 
 ## Repository contents
 
